@@ -68,6 +68,21 @@ _NUMBER_WORD_PATTERN = (
 # ("Cent: It worked once..."). Capture both lines together so the quote line
 # becomes the chapter title rather than being left as ordinary body text.
 JUMPER_CHAPTER_RE = re.compile(rf"^({_NUMBER_WORD_PATTERN})\n+(.+)$", re.MULTILINE)
+PRISM_CHAPTER_RE = re.compile(
+    rf"^(INTERLUDE [IVX]+|{_NUMBER_WORD_PATTERN})(?: — |\n+)(.+)$", re.MULTILINE
+)
+
+
+def prism_section_id(heading):
+    if heading.startswith("INTERLUDE "):
+        return "interlude-" + heading.split()[-1].lower()
+    return word_to_num(heading)
+
+
+def section_label(section_id, short=False):
+    if isinstance(section_id, str) and section_id.startswith("interlude-"):
+        return "Interlude " + section_id.split("-")[-1].upper()
+    return f"{'Ch.' if short else 'Chapter'} {section_id}"
 
 # Same books also use that "Name: quote" (or "Name POV: quote" / "Name (POV): quote")
 # shape mid-chapter, as an explicit POV-shift marker between speakers/scenes.
@@ -699,10 +714,10 @@ SERIES = {
     "jumper": {
         "name": "The Jumper Universe",
         "tagline": "an unofficial continuation of Steven Gould's Jumper novels",
-        "home_fandom": "Jumper (Steven Gould), 3-book continuation",
+        "home_fandom": "Jumper (Steven Gould), 4-book continuation",
         "home_blurb": "Set after Exo, following the same multi-POV first-person structure the source novels use.",
         "intro_html": """
-<p>A continuation set directly in Steven Gould's own <em>Jumper</em> universe, following <em>Exo</em> (2014), matching the multi-POV first-person structure <em>Impulse</em> and <em>Exo</em> both use, and slotting into the series' one-word-physics-term naming pattern: <em>Jumper, Reflex, Impulse, Exo, Momentum, Reach, Contact</em>. Chapters are headed by whichever character's POV that chapter belongs to, quoting their own opening line as the chapter's title.</p>
+<p>A continuation set directly in Steven Gould's own <em>Jumper</em> universe, following <em>Exo</em> (2014), matching the multi-POV first-person structure <em>Impulse</em> and <em>Exo</em> both use, and slotting into the series' one-word-physics-term naming pattern: <em>Jumper, Reflex, Impulse, Exo, Momentum, Reach, Contact, Prism</em>. Chapters are headed by whichever character's POV that chapter belongs to, quoting their own opening line as the chapter's title.</p>
 <p>Follows Cent, Millie, and Davy as jumping stops being anyone's private secret. A light crossover element runs through the series: characters from <em>The Core</em>, <em>Armageddon</em>, and a book by Drew Goddard. Deliberately kept vague.</p>
 """,
         "disclaimer_html": None,
@@ -752,8 +767,25 @@ SERIES = {
                 "pov_re": JUMPER_POV_RE,
                 "download_author": "Maestro",
             },
+            "prism": {
+                "title": "Prism",
+                "series_name": "Book Four of the Jumper Universe",
+                "fandom": "Jumper × Project Hail Mary × Humanx Commonwealth",
+                "blurb": "After Contact, the Builders open their oldest records to Earth and Erid. A Thranx surveyor's arrival on dimming Prism reveals how the Watch began and gives its newest partners reason to ask who gets to decide what it does next.",
+                "status": "complete",
+                "status_label": "Complete (32 chapters, 7 interludes)",
+                "mode": "combined",
+                "file": f"{ROOT}/Complete/Momentum/Prism_Final.md",
+                "discard_preamble": True,
+                "front_matter": "Prism is an unofficial, noncommercial crossover fanwork by Maestro. It draws on Steven Gould's Jumper series, Andy Weir's Project Hail Mary, and Alan Dean Foster's Humanx Commonwealth, including Sentenced to Prism. The original works belong to their respective rights holders.",
+                "chapter_re": PRISM_CHAPTER_RE,
+                "parse_num": prism_section_id,
+                "pov_re": re.compile(r"^[^\n]+ \(POV\)(?::|$)"),
+                "uses_honest_trailer": False,
+                "download_author": "Maestro",
+            },
         },
-        "story_order": ["momentum", "reach", "contact"],
+        "story_order": ["momentum", "reach", "contact", "prism"],
         "stubs": {},
         "stub_order": [],
     },
@@ -1036,7 +1068,8 @@ def build_toc(chapters, has_disclaimer, has_trailer, current_href):
         parts.append("</ul>")
     parts.append('<p class="toc-section-label">Chapters</p><ul>')
     for num, title, _ in chapters:
-        parts.append(link(f"ch{num}.html", f"{num}. {html.escape(title)}"))
+        prefix = f"{num}." if isinstance(num, int) else f"{section_label(num)} —"
+        parts.append(link(f"ch{num}.html", f"{prefix} {html.escape(title)}"))
     parts.append("</ul>")
     extras = []
     if has_trailer:
@@ -1141,6 +1174,8 @@ def build_story(slug, cfg, series_slug=None, series_display_name=None):
                 chapters.append((num, title, body))
         if ch0_body is None and preamble:
             ch0_body = preamble
+    if cfg.get("front_matter"):
+        ch0_body = cfg["front_matter"]
 
     honest_trailer_standalone = load_standalone_trailer(cfg.get("honest_trailer_file"))
 
@@ -1193,23 +1228,27 @@ def build_story(slug, cfg, series_slug=None, series_display_name=None):
     n = len(chapters)
     for i, (num, title, body) in enumerate(chapters):
         body_html = body_to_html(body, pov_re)
-        prev_link = f'<a href="ch{chapters[i-1][0]}.html">&larr; Ch. {chapters[i-1][0]}</a>' if i > 0 else f'<a href="disclaimer.html">&larr; Front matter</a>'
+        label = section_label(num)
+        prev_link = f'<a href="ch{chapters[i-1][0]}.html">&larr; {section_label(chapters[i-1][0], short=True)}</a>' if i > 0 else f'<a href="disclaimer.html">&larr; Front matter</a>'
         if i + 1 < n:
-            next_link = f'<a href="ch{chapters[i+1][0]}.html">Ch. {chapters[i+1][0]} &rarr;</a>'
+            next_link = f'<a href="ch{chapters[i+1][0]}.html">{section_label(chapters[i+1][0], short=True)} &rarr;</a>'
         elif honest_trailer_standalone:
             next_link = '<a href="honest-trailer.html">Honest Trailer &rarr;</a>'
         else:
             next_link = '<a href="index.html">Back to story index</a>'
-        crumb = f"{crumb_base} &raquo; Ch. {num}"
+        crumb = f"{crumb_base} &raquo; {section_label(num, short=True)}"
         pos = i + 1
-        meta_line = f"Chapter {num} of {n}" if pos == num else f"Chapter {num} ({pos} of {n} in this book)"
+        if any(isinstance(section[0], str) for section in chapters):
+            meta_line = label
+        else:
+            meta_line = f"{label} of {n}" if pos == num else f"{label} ({pos} of {n} in this book)"
         content = (
             f'<p class="meta">{meta_line}</p>'
             f'<h1 class="chapter-title">{html.escape(title)}</h1>'
             f'<div class="prose">{body_html}</div>'
             f'<nav class="chapter-nav">{prev_link}<span class="spacer"><a href="index.html">Story index</a></span>{next_link}</nav>'
         )
-        write(f"{base}/ch{num}.html", page(f"{cfg['title']} — Ch. {num}: {title}", crumb, content, root_rel, download_href, download_label, build_toc(chapters, has_disclaimer, has_trailer, f"ch{num}.html"), toc_title, download_filename, True, True))
+        write(f"{base}/ch{num}.html", page(f"{cfg['title']} — {section_label(num, short=True)}: {title}", crumb, content, root_rel, download_href, download_label, build_toc(chapters, has_disclaimer, has_trailer, f"ch{num}.html"), toc_title, download_filename, True, True))
         if num == ht_inline_num:
             # duplicate as the dedicated Honest Trailer page for the story->trailer->fic click path
             ht_crumb = f"{crumb_base} &raquo; Honest Trailer"
@@ -1241,7 +1280,7 @@ def build_story(slug, cfg, series_slug=None, series_display_name=None):
         txt_parts.append(ch0_body_clean.strip())
         txt_parts.append("")
     for num, title, body in chapters:
-        txt_parts.append(f"Chapter {num}: {title}")
+        txt_parts.append(f"{section_label(num)}: {title}")
         txt_parts.append("")
         txt_parts.append(body.strip())
         txt_parts.append("")
@@ -1261,7 +1300,7 @@ def build_story(slug, cfg, series_slug=None, series_display_name=None):
         )
     for num, title, body in chapters:
         full_sections.append(
-            f'<section><h2>Chapter {num}: {html.escape(title)}</h2><div class="prose">{body_to_html(body, pov_re)}</div></section>'
+            f'<section><h2>{section_label(num)}: {html.escape(title)}</h2><div class="prose">{body_to_html(body, pov_re)}</div></section>'
         )
     if honest_trailer_standalone:
         ht_title, ht_body = honest_trailer_standalone
