@@ -511,8 +511,8 @@ SERIES = {
                 "status": "complete",
                 "status_label": "Complete (16 chapters)",
                 "mode": "dir",
-                "dir": f"{CW_IN_PROGRESS}/O'Make Way, O'Malley!/You Got to Have Faith/Chapters",
-                "honest_trailer_file": f"{CW_IN_PROGRESS}/O'Make Way, O'Malley!/You Got to Have Faith/Chapters/Honest Trailer.txt",
+                "dir": f"{CW_COMPLETE}/O'Make Way, O'Malley!/Book 4 - You Got to Have Faith/Chapters",
+                "honest_trailer_file": f"{CW_COMPLETE}/O'Make Way, O'Malley!/Book 4 - You Got to Have Faith/Chapters/Honest Trailer.txt",
                 "download_author": "O'Malley",
             },
             "taylor": {
