@@ -503,6 +503,23 @@ SERIES = {
 <p>All of it is fan work, offered freely, for love of the source material, and to Rob O'Make O'Malley, who does not, as far as anyone can prove, actually exist, and who would very much like it kept that way. Any use of this by the copyright owner(s) is freely offered, without expectation of compensation (although a small token of appreciation would be appreciated).</p>
 """,
         "stories": {
+            "girl-in-black": {
+                "title": "O'Make Way for Girl in Black",
+                "series_name": "O'Make Way, O'Malley! — Book 5",
+                "fandom": "Men in Black (1997) x Worm",
+                "blurb": "Taylor Hebert gets out of her locker and lands in the head of a New York cop in mid-pursuit. James Edwards has enough on his hands with a suspect who blinks sideways. Then somebody gives him a black suit.",
+                "status": "complete",
+                "status_label": "Complete (18 chapters)",
+                "mode": "combined",
+                "file": f"{CW_COMPLETE}/O'Make Way, O'Malley!/Book 5 - O'Make Way for Girl in Black/Manuscript.txt",
+                "front_matter": (
+                    "An unofficial, noncommercial Men in Black (1997) and Worm crossover. "
+                    "Men in Black and its characters belong to their respective rights holders. "
+                    "Worm and its characters belong to Wildbow. "
+                    "The passenger-seat premise is inspired by two works by Ack: I, Panacea and Security!"
+                ),
+                "download_author": "O'Malley",
+            },
             "dana": {
                 "title": "You Got to Have Faith",
                 "series_name": "O'Make Way for Dana",
@@ -561,19 +578,13 @@ SERIES = {
                 "download_author": "O'Malley",
             },
         },
-        "story_order": ["xander", "greg", "taylor", "dana", "varga"],
+        "story_order": ["xander", "greg", "taylor", "dana", "varga", "girl-in-black"],
         "stubs": {
             "bravestone": {
                 "title": "O'Make Way for Bravestone",
                 "subtitle": "subtitle undecided",
                 "fandom": "The Condemned (2007) x Jumanji: Welcome to the Jungle (2017) x Buffy the Vampire Slayer",
                 "blurb": "A double entry: two simultaneous insertions tied to the same mid-drop transformation moment, sharing one setting, one O'Malley, and one climax, but each with its own passenger, driver, and arc.",
-            },
-            "girl-in-black": {
-                "title": "O'Make Way for Girl in Black",
-                "subtitle": "subtitle undecided",
-                "fandom": "Men in Black (1997) x Worm",
-                "blurb": "A rare reversal: Taylor Hebert, pulled out of her locker before her trigger event completes, becomes the passenger riding shotgun in a young NYPD officer who hasn't been recruited into the Men in Black yet.",
             },
             "clockblocker": {
                 "title": "O'Make Way for Clockblocker",
@@ -705,7 +716,7 @@ SERIES = {
             },
         },
         "stub_order": [
-            "bravestone", "girl-in-black",
+            "bravestone",
             "clockblocker", "tattletale", "grue", "independence-day", "lung",
             "dragon", "armsmaster", "connor", "phil", "sarah", "kiera",
             "winger", "bourne", "mikes", "jack-bauer", "bonesaw", "jack-slash", "regent",
