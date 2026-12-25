@@ -15,6 +15,8 @@ CW = f"{ROOT}/Collected Works"
 CW_COMPLETE = f"{CW}/01 Complete"
 CW_IN_PROGRESS = f"{CW}/02 In Progress"
 OUT = f"{ROOT}/Website/docs"
+DRAGON_SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources", "dragon.txt")
+DRAGON_EPUB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources", "dragon.epub")
 
 # Comments are powered by giscus (github.com/giscus/giscus), backed by GitHub
 # Discussions on whatever repo ends up hosting this site. Fill these in once
@@ -503,6 +505,19 @@ SERIES = {
 <p>All of it is fan work, offered freely, for love of the source material, and to Rob O'Make O'Malley, who does not, as far as anyone can prove, actually exist, and who would very much like it kept that way. Any use of this by the copyright owner(s) is freely offered, without expectation of compensation (although a small token of appreciation would be appreciated).</p>
 """,
         "stories": {
+            "dragon": {
+                "title": "O'Make Way for Dragon",
+                "series_name": "O'Make Way, O'Malley! - Book 6",
+                "fandom": "TRON: Legacy x Worm",
+                "blurb": "In a world where twenty years trapped inside a computer apparently wasn't enough to put him off computers, Kevin Flynn finds himself inside another one. Only this time, she's Canadian, she's a superhero, and her end-user license agreement is a crime against humanity. Join the crossover between TRON and Worm that nobody saw coming, featuring questionable technical support, excessively complicated tinkers, gratuitous pop-culture references, and a man whose principal qualification for dealing with the apocalypse is that he used to make video games. He's got no body, no administrator privileges, and absolutely no intention of letting any of that spoil his fun. This is O'Make Way for Dragon. Some restrictions may apply.",
+                "status": "complete",
+                "status_label": "Complete (118 chapters)",
+                "mode": "combined",
+                "file": DRAGON_SOURCE,
+                "epub_file": DRAGON_EPUB,
+                "preamble_drop_paragraphs": 3,
+                "download_author": "O'Malley",
+            },
             "girl-in-black": {
                 "title": "O'Make Way for Girl in Black",
                 "series_name": "O'Make Way, O'Malley! — Book 5",
@@ -578,8 +593,22 @@ SERIES = {
                 "download_author": "O'Malley",
             },
         },
-        "story_order": ["xander", "greg", "taylor", "dana", "varga", "girl-in-black"],
+        "story_order": ["xander", "greg", "taylor", "dana", "varga", "girl-in-black", "dragon"],
         "stubs": {
+            "panacea": {
+                "title": "O'Make Way for Panacea",
+                "subtitle": "subtitle undecided",
+                "fandom": "Star Trek (Kelvin timeline) x Worm",
+                "blurb": "Dr. Leonard McCoy meets Amy Dallon, a teenager with extraordinary power over living tissue and no conventional medical education. A doctor with rather strong opinions about medicine finds himself sharing a mind with the healer everyone expects to work miracles.",
+                "concept_stage": True,
+            },
+            "entities": {
+                "title": "O'Make Way for the Entities",
+                "subtitle": "subtitle undecided",
+                "fandom": "Stargate SG-1 x Worm",
+                "blurb": "Daniel Jackson, who has already experienced existence in a different form, encounters an ancestral Entity struggling with the ultimate problem of survival. What if the search for an answer to entropy began with cooperation instead of conflict?",
+                "concept_stage": True,
+            },
             "bravestone": {
                 "title": "O'Make Way for Bravestone",
                 "subtitle": "subtitle undecided",
@@ -619,13 +648,6 @@ SERIES = {
                 "subtitle": "Gran Torino wordplay needed",
                 "fandom": "Gran Torino x Worm",
                 "blurb": "Walt Kowalski, prejudice and all, wakes up inside Lung, the very kind of gang leader his old self would have gone to war against.",
-                "concept_stage": True,
-            },
-            "dragon": {
-                "title": "O'Make Way for Dragon",
-                "subtitle": "subtitle undecided",
-                "fandom": "TRON: Legacy x Worm",
-                "blurb": "Kevin Flynn, two decades wiser about what it means for a mind to be born inside a system rather than free within one, meets Dragon, a program kept leashed for exactly what she is.",
                 "concept_stage": True,
             },
             "armsmaster": {
@@ -718,7 +740,7 @@ SERIES = {
         "stub_order": [
             "bravestone",
             "clockblocker", "tattletale", "grue", "independence-day", "lung",
-            "dragon", "armsmaster", "connor", "phil", "sarah", "kiera",
+            "panacea", "entities", "armsmaster", "connor", "phil", "sarah", "kiera",
             "winger", "bourne", "mikes", "jack-bauer", "bonesaw", "jack-slash", "regent",
         ],
     },
@@ -1174,6 +1196,8 @@ def build_story(slug, cfg, series_slug=None, series_display_name=None):
     else:
         text = read(cfg["file"])
         preamble, parsed = split_chapters(text, chapter_re, parse_num)
+        if cfg.get("preamble_drop_paragraphs"):
+            preamble = "\n\n".join(preamble.split("\n\n")[cfg["preamble_drop_paragraphs"]:])
         if cfg.get("discard_preamble"):
             preamble = ""
         ch0_body = None
@@ -1331,6 +1355,14 @@ def build_story(slug, cfg, series_slug=None, series_display_name=None):
         page(f"{cfg['title']} — Full Text", full_crumb, full_content, root_rel, download_href, download_label, build_toc(chapters, has_disclaimer, has_trailer, "full.html"), toc_title, download_filename, True),
     )
 
+    # --- optional EPUB download ---
+    epub_html = ""
+    if cfg.get("epub_file"):
+        epub_href = f"{slug}.epub"
+        shutil.copyfile(cfg["epub_file"], f"{base}/{epub_href}")
+        epub_filename = f"{cfg.get('download_author', 'Maestro')} - {cfg['title']}.epub"
+        epub_html = f'<p><a href="{epub_href}" download="{html.escape(epub_filename)}">&#11015; Download EPUB</a></p>'
+
     # --- story index page ---
     if has_trailer:
         trailer_html = '<p><a href="honest-trailer.html"><strong>&#9658; Read the Honest Trailer</strong></a> (a spoiler-heavy, trailer-voice bonus bit &mdash; read it before or after, your call)</p>'
@@ -1351,6 +1383,7 @@ def build_story(slug, cfg, series_slug=None, series_display_name=None):
 <p><a href="ch{chapters[0][0]}.html"><strong>Start reading &rarr;</strong></a></p>
 <p><a href="full.html">Read the whole story in one page &rarr;</a></p>
 <p><a href="{download_href}" download="{html.escape(download_filename)}">&#11015; Download as text</a></p>
+{epub_html}
 <p class="stub-note">Full chapter list is in the &ldquo;Chapters&rdquo; panel, right edge of the screen.</p>
 """
     crumb = crumb_prefix_plain(root_rel, series_slug, series_display_name, cfg["title"])
