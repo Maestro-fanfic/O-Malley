@@ -595,6 +595,13 @@ SERIES = {
         },
         "story_order": ["xander", "greg", "taylor", "dana", "varga", "girl-in-black", "dragon"],
         "stubs": {
+            "hunter": {
+                "title": "Crimson October",
+                "subtitle": "O'Make Way for Hunter",
+                "fandom": "The Hunt for Red October (1990) x Crimson Tide (1995)",
+                "blurb": "Captain Marko Ramius finds himself alongside Lieutenant Commander Ron Hunter aboard an American submarine. Two officers from different sides of the Cold War, both acutely aware that obedience and responsibility are not always the same thing.",
+                "concept_stage": True,
+            },
             "ralph": {
                 "title": "Believe It or Leap",
                 "subtitle": "O'Make Way for Ralph",
@@ -761,7 +768,7 @@ SERIES = {
         "stub_order": [
             "bravestone",
             "clockblocker", "tattletale", "grue", "independence-day", "lung",
-            "panacea", "entities", "mason", "quaid", "ralph", "armsmaster", "connor", "phil", "sarah", "kiera",
+            "panacea", "entities", "mason", "quaid", "ralph", "hunter", "armsmaster", "connor", "phil", "sarah", "kiera",
             "winger", "bourne", "mikes", "jack-bauer", "bonesaw", "jack-slash", "regent",
         ],
     },
