@@ -595,6 +595,13 @@ SERIES = {
         },
         "story_order": ["xander", "greg", "taylor", "dana", "varga", "girl-in-black", "dragon"],
         "stubs": {
+            "quaid": {
+                "title": "True Recall",
+                "subtitle": "O'Make Way for Quaid",
+                "fandom": "True Lies (1994) x Total Recall (1990)",
+                "blurb": "Harry Tasker, a secret agent pretending to be an ordinary man, finds himself in the mind of Douglas Quaid, an ordinary man who might actually be a secret agent. They even look and sound alike. Neither knows quite what to make of that.",
+                "concept_stage": True,
+            },
             "mason": {
                 "title": "Mission: Imprisonable",
                 "subtitle": "O'Make Way for Mason",
@@ -747,7 +754,7 @@ SERIES = {
         "stub_order": [
             "bravestone",
             "clockblocker", "tattletale", "grue", "independence-day", "lung",
-            "panacea", "entities", "mason", "armsmaster", "connor", "phil", "sarah", "kiera",
+            "panacea", "entities", "mason", "quaid", "armsmaster", "connor", "phil", "sarah", "kiera",
             "winger", "bourne", "mikes", "jack-bauer", "bonesaw", "jack-slash", "regent",
         ],
     },
