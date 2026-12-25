@@ -595,6 +595,13 @@ SERIES = {
         },
         "story_order": ["xander", "greg", "taylor", "dana", "varga", "girl-in-black", "dragon"],
         "stubs": {
+            "ceti-alpha-v": {
+                "title": "Ceti Alpha V",
+                "subtitle": "O'Make Way for Khan",
+                "fandom": "Star Trek: The Original Series x Dune",
+                "blurb": "Khan Noonien Singh is building a new civilization in exile when Leto II Atreides finds himself along for the journey. One ruler believes in the superiority of his people; the other carries the memories of thousands of generations. Their new home will put both perspectives to the test.",
+                "concept_stage": True,
+            },
             "hunter": {
                 "title": "Crimson October",
                 "subtitle": "O'Make Way for Hunter",
@@ -768,7 +775,7 @@ SERIES = {
         "stub_order": [
             "bravestone",
             "clockblocker", "tattletale", "grue", "independence-day", "lung",
-            "panacea", "entities", "mason", "quaid", "ralph", "hunter", "armsmaster", "connor", "phil", "sarah", "kiera",
+            "panacea", "entities", "mason", "quaid", "ralph", "hunter", "ceti-alpha-v", "armsmaster", "connor", "phil", "sarah", "kiera",
             "winger", "bourne", "mikes", "jack-bauer", "bonesaw", "jack-slash", "regent",
         ],
     },
