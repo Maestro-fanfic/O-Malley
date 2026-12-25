@@ -595,6 +595,13 @@ SERIES = {
         },
         "story_order": ["xander", "greg", "taylor", "dana", "varga", "girl-in-black", "dragon"],
         "stubs": {
+            "mason": {
+                "title": "Mission: Imprisonable",
+                "subtitle": "O'Make Way for Mason",
+                "fandom": "Mission: Impossible (film series) x The Rock (1996)",
+                "blurb": "Ethan Hunt finds himself in the mind of John Patrick Mason, a British intelligence operative who has spent decades behind bars. Two generations of espionage, one exceptionally reluctant partnership, and an assignment on Alcatraz that neither of them signed up for.",
+                "concept_stage": True,
+            },
             "panacea": {
                 "title": "O'Make Way for Panacea",
                 "subtitle": "subtitle undecided",
@@ -740,7 +747,7 @@ SERIES = {
         "stub_order": [
             "bravestone",
             "clockblocker", "tattletale", "grue", "independence-day", "lung",
-            "panacea", "entities", "armsmaster", "connor", "phil", "sarah", "kiera",
+            "panacea", "entities", "mason", "armsmaster", "connor", "phil", "sarah", "kiera",
             "winger", "bourne", "mikes", "jack-bauer", "bonesaw", "jack-slash", "regent",
         ],
     },
