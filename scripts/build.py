@@ -595,6 +595,13 @@ SERIES = {
         },
         "story_order": ["xander", "greg", "taylor", "dana", "varga", "girl-in-black", "dragon"],
         "stubs": {
+            "ralph": {
+                "title": "Believe It or Leap",
+                "subtitle": "O'Make Way for Ralph",
+                "fandom": "Quantum Leap (original series) x The Greatest American Hero (1981)",
+                "blurb": "Sam Beckett gets a passenger seat in Ralph Hinkley, a reluctant superhero with an alien suit and no instruction manual. Even the man who explains this particular Leap looks familiar. Unfortunately, it isn't quite the kind of Leap Sam was expecting.",
+                "concept_stage": True,
+            },
             "quaid": {
                 "title": "True Recall",
                 "subtitle": "O'Make Way for Quaid",
@@ -754,7 +761,7 @@ SERIES = {
         "stub_order": [
             "bravestone",
             "clockblocker", "tattletale", "grue", "independence-day", "lung",
-            "panacea", "entities", "mason", "quaid", "armsmaster", "connor", "phil", "sarah", "kiera",
+            "panacea", "entities", "mason", "quaid", "ralph", "armsmaster", "connor", "phil", "sarah", "kiera",
             "winger", "bourne", "mikes", "jack-bauer", "bonesaw", "jack-slash", "regent",
         ],
     },
