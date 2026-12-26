@@ -948,7 +948,7 @@ SERIES = {
                 "title": "The Meeting of the Mikes",
                 "subtitle": "a direct riff on Ack's own Security!, not just an homage",
                 "fandom": "Security! (by Ack) x Worm",
-                "blurb": "Ack's Security! already features a self-insert with rather strong ideas about how to help the Heberts. Mr. O'Malley decides one version of Mike isn't enough and takes two snapshots. Danny gets one, Taylor gets the other, and somewhere the self-insert genre's bookkeeping department starts looking for a drink.",
+                "blurb": "Ack's Security! already has a Mike with rather strong ideas about helping the Heberts. Now Danny Hebert has another version of that same man in his head, while the original Mike is still out there doing what he does best. Taylor remains entirely herself. Two Mikes, one very confused father, and a young woman who has no idea why the adults in her life are suddenly so much more difficult to surprise.",
                 "concept_stage": True,
             },
             "jack-bauer": {
