@@ -993,6 +993,13 @@ SERIES = {
                 "blurb": "Alexandria has devoted herself to finding a way to save humanity from an approaching catastrophe. Her new passenger is Gabriel Gray, a man with an extraordinary gift for understanding powers and an all-too-personal understanding of their cost. Together, they may have a chance not only to save humanity, but to help it become a species worth saving.",
                 "concept_stage": True,
             },
+            "highway": {
+                "title": "O'Make Way for Highway",
+                "subtitle": "subtitle undecided",
+                "fandom": "First Blood (1982) x Heartbreak Ridge (1986)",
+                "blurb": "Gunnery Sergeant Tom Highway has spent a career dealing with superior officers who mistake rank for competence, and he's never been particularly shy about pointing it out... often physically. His new passenger, John Rambo, returned from Vietnam to a country that had turned against him. Neither man has lost his sense of duty, but both have a healthy contempt for authority that hasn't earned their respect.",
+                "concept_stage": True,
+            },
             "regent": {
                 "title": "O'Make Way for Regent",
                 "subtitle": "subtitle undecided",
@@ -1013,7 +1020,7 @@ SERIES = {
             "john-kimble", "shale", "brockovich", "skinny-man", "guy",
             "armsmaster", "connor", "phil", "sarah", "kiera",
             "winger", "bourne", "mikes", "jack-bauer", "regent",
-            "zim", "angela", "jackson-ray", "winthorpe", "alexandria",
+            "zim", "angela", "jackson-ray", "winthorpe", "alexandria", "highway",
         ],
     },
     "jumper": {
