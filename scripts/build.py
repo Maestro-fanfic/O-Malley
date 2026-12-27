@@ -958,22 +958,6 @@ SERIES = {
                 "blurb": "Jack Bauer has twenty-four hours, a serious job and absolutely no time for nonsense. Deadpool has just acquired direct access to the one man who cannot hang up on him. The clock is ticking, the stakes are real, and Jack is about to discover that the most irritating voice in his head is not one he can turn off.",
                 "concept_stage": True,
             },
-            "bonesaw": {
-                "title": "O'Make Way for Bonesaw",
-                "subtitle": "scrapped by this author, open to someone braver",
-                "fandom": "Worm",
-                "blurb": "Riley Grace Davis has spent her childhood learning what it means to be good from the worst possible teachers. Now a child-trauma therapist has a seat closer to her than anyone has ever been. Knowing what happened to Bonesaw is one thing. Reaching Riley is another.",
-                "why_note": "I actually attempted this one, got all the way to prose, and still couldn't continue: the sustained close-POV dread of the opening wasn't something I could enjoy writing anymore, and that was true before the story had even reached the worst of the material it was heading toward. That draft no longer exists; everything was deleted at my own request, and I don't expect that to change, so this one isn't mine to finish.",
-                "adoptable": True,
-            },
-            "jack-slash": {
-                "title": "O'Make Way for Jack Slash",
-                "subtitle": "scrapped by this author, open to someone braver",
-                "fandom": "The Silence of the Lambs x Worm",
-                "blurb": "Jack Slash is accustomed to knowing exactly which buttons to push. What happens when his new passenger comes from a world where understanding the mind of a killer is practically a profession? A Silence of the Lambs crossover in which the usual psychological advantage is no longer guaranteed.",
-                "why_note": "I never started this one. It was shelved alongside Bonesaw before any outline work began: both are Slaughterhouse Nine-tied entries, and the Nine turned out to be off the table for me entirely, I wasn't strong enough to write what was essentially a slasher film. If the Hannibal Lecter/Clarice Starling passenger concept appeals to someone else with a different, non-Nine driver in mind, that's a related but genuinely new entry, not a repair of this one.",
-                "adoptable": True,
-            },
             "regent": {
                 "title": "O'Make Way for Regent",
                 "subtitle": "subtitle undecided",
@@ -993,7 +977,7 @@ SERIES = {
             "mickey", "pulver", "helmsley", "rockhound", "joe-clark",
             "john-kimble", "shale", "brockovich", "skinny-man", "guy",
             "armsmaster", "connor", "phil", "sarah", "kiera",
-            "winger", "bourne", "mikes", "jack-bauer", "bonesaw", "jack-slash", "regent",
+            "winger", "bourne", "mikes", "jack-bauer", "regent",
         ],
     },
     "jumper": {
